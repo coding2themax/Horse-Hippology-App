@@ -25,7 +25,7 @@ export function StateRanking({ hayType, selected, highlighted, onSelectState }: 
     <aside className="panel ranking">
       <div className="field" style={{ gap: 4 }}>
         <h3>{hayType.label} by state</h3>
-        <span className="small muted">September 2026, $ per ton · select a bar to open that state</span>
+        <span className="small muted">September 2026, $ per ton · tap a state to see its prices</span>
       </div>
       <div className="ranking-list">
         {rows.map((r) => {

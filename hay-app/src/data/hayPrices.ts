@@ -14,7 +14,7 @@ export interface HayType {
 export const HAY_TYPES: readonly HayType[] = [
   { id: 'all', label: 'All hay', short: 'all hay' },
   { id: 'alf', label: 'Alfalfa', short: 'alfalfa' },
-  { id: 'oth', label: 'Other hay', short: 'other hay' },
+  { id: 'oth', label: 'Grass & other hay', short: 'grass & other hay' },
 ]
 
 export const PERIODS = ['Sep 2025', 'Aug 2026', 'Sep 2026'] as const
@@ -113,8 +113,8 @@ export const UNREPORTED: Record<string, UnreportedState> = {
 
 /** Typical bale weights in pounds, used for per-bale estimates. */
 export const BALES: readonly { label: string; weight: number }[] = [
-  { label: 'Small square, 2-tie', weight: 60 },
-  { label: 'Small square, 3-tie', weight: 110 },
+  { label: 'Small square (2-string)', weight: 60 },
+  { label: 'Small square (3-string)', weight: 110 },
   { label: 'Large round', weight: 1000 },
   { label: 'Large square 3×4', weight: 1000 },
 ]

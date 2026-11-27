@@ -86,7 +86,7 @@ export function PremiumCard({ series }: { series: Series }) {
     <div className="premium">
       <div className="field" style={{ gap: 4 }}>
         <span style={{ fontSize: 15, fontWeight: 600 }}>Premium &amp; Supreme alfalfa</span>
-        <span className="small muted">Dairy-quality hay, tracked for 8 states</span>
+        <span className="small muted">Top-grade, leafy alfalfa, tracked in 8 states</span>
       </div>
       <div style={{ display: 'flex', gap: 24, alignItems: 'baseline', flexWrap: 'wrap' }}>
         <span className="premium-price display">
@@ -110,7 +110,7 @@ export function BaleEstimates({ typeLabel, pricePerTon }: { typeLabel: string; p
       <div className="panel-head">
         <h3>What that means per bale</h3>
         <span className="small muted">
-          {typeLabel} at {money(pricePerTon)}/ton · estimates from typical bale weights
+          {typeLabel} at {money(pricePerTon)}/ton · based on typical bale weights
         </span>
       </div>
       <div className="bale-grid">
@@ -124,7 +124,8 @@ export function BaleEstimates({ typeLabel, pricePerTon }: { typeLabel: string; p
       </div>
       <p className="small muted">
         Bale weights vary by baler, moisture and cutting. Weigh a few of yours for a closer number.
-        Your feed store's price will differ: ask local sellers for current prices.
+        Your feed store's price will differ: ask local sellers for current prices. Most horse
+        owners buy small squares; rounds work best for turnout feeding with a hay net or feeder.
       </p>
     </div>
   )
