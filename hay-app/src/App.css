@@ -434,6 +434,84 @@
   background: repeating-linear-gradient(135deg, #8a8f84 0 3px, #d4d6cd 3px 6px);
 }
 
+/* Monthly cost calculator */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px 16px;
+}
+/* Each field is label / input / hint; subgrid puts those on shared rows so
+   inputs line up even when one label wraps or one field has no hint. */
+.calc-grid > .field {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-content: start;
+  padding-bottom: 10px;
+}
+.calc-grid > .field > .field-label {
+  align-self: end;
+}
+.calc-wide {
+  grid-column: 1 / -1;
+}
+.input {
+  height: 48px;
+  font-size: 17px;
+  font-family: inherit;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  width: 100%;
+}
+.input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.price-note-user {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: var(--color-accent-hover);
+}
+.calc-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.calc-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  flex: 1 1 180px;
+}
+.calc-big {
+  font-size: 34px;
+  line-height: 1;
+}
+.calc-detail {
+  flex: 2 1 260px;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
 /* Footer */
 .footer {
   font-size: 13px;

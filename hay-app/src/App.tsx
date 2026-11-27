@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Controls } from './components/Controls'
+import { MonthlyCostCalculator } from './components/MonthlyCostCalculator'
 import { ReportedStateView } from './components/ReportedStateView'
 import { StateRanking } from './components/StateRanking'
 import { UnreportedStateView } from './components/UnreportedStateView'
@@ -75,6 +76,11 @@ function App({ defaultState = 'AZ' }: AppProps) {
                 onSelectState={setStateCode}
               />
             )}
+            <MonthlyCostCalculator
+              state={stateCode}
+              stateName={stateName}
+              initialForage={hayTypeId}
+            />
           </main>
           <StateRanking
             hayType={hayType}
