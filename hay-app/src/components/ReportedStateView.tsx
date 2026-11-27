@@ -124,6 +124,7 @@ export function BaleEstimates({ typeLabel, pricePerTon }: { typeLabel: string; p
       </div>
       <p className="small muted">
         Bale weights vary by baler, moisture and cutting. Weigh a few of yours for a closer number.
+        Your feed store's price will differ: ask local sellers for current prices.
       </p>
     </div>
   )

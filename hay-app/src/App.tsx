@@ -85,6 +85,11 @@ function App({ defaultState = 'AZ' }: AppProps) {
         </div>
 
         <footer className="footer muted">
+          <p className="footer-disclaimer">
+            <strong>These are state averages, not store prices.</strong> What you pay will vary by
+            feed store, region, hay quality, bale size and delivery, so check with local sellers
+            before you buy.
+          </p>
           Source: USDA National Agricultural Statistics Service,{' '}
           <a href={SOURCE_URL}>Agricultural Prices (October 2026)</a>, tables “Prices Received for
           Hay by Type” and “Prices Received for Premium and Supreme Alfalfa Hay.” Prices are monthly

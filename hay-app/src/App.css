@@ -441,3 +441,11 @@
   border-top: 1px solid var(--color-border);
   padding-top: 16px;
 }
+.footer-disclaimer {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.footer-disclaimer strong {
+  color: var(--color-text);
+}
