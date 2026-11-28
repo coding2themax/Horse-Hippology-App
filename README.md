@@ -1,5 +1,7 @@
 # Horse-Hippology-App
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 ## Hay Price Dashboard
 
 A dashboard for horse owners budgeting for hay. Pick your state to see what hay is going for, per ton and per bale, and estimate what it costs to feed your horses each month.
@@ -59,4 +61,4 @@ React 19, TypeScript 6, Vite 8, ESLint.
 
 ## License
 
-See [LICENSE](LICENSE).
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
