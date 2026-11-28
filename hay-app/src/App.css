@@ -474,6 +474,10 @@
   color: var(--color-accent);
   font-weight: 600;
 }
+.price-note-error {
+  color: var(--color-error);
+  font-weight: 600;
+}
 .link-button {
   border: 0;
   padding: 0;

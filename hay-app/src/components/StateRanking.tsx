@@ -1,4 +1,4 @@
-import { REPORTED, US_AVERAGE, type HayType } from '../data/hayPrices'
+import { LATEST_PERIOD_LONG, REPORTED, US_AVERAGE, type HayType } from '../data/hayPrices'
 import { money } from '../lib/format'
 
 interface StateRankingProps {
@@ -18,14 +18,22 @@ export function StateRanking({ hayType, selected, highlighted, onSelectState }: 
       value: s.prices[hayType.id][2],
     })),
     { code: 'US', name: 'U.S. average', value: usValue },
-  ].sort((a, b) => b.value - a.value || (a.code === 'US' ? -1 : 1))
+  ].sort(
+    (a, b) =>
+      b.value - a.value ||
+      // Ties: the U.S. average goes first, then states alphabetically. Every branch
+      // is symmetric, so the order is the same in every JS engine.
+      (a.code === 'US' ? -1 : b.code === 'US' ? 1 : a.name.localeCompare(b.name)),
+  )
   const max = Math.max(...rows.map((r) => r.value))
 
   return (
     <aside className="panel ranking">
       <div className="field" style={{ gap: 4 }}>
         <h3>{hayType.label} by state</h3>
-        <span className="small muted">September 2026, $ per ton · tap a state to see its prices</span>
+        <span className="small muted">
+          {LATEST_PERIOD_LONG}, $ per ton · tap a state to see its prices
+        </span>
       </div>
       <div className="ranking-list">
         {rows.map((r) => {
@@ -43,7 +51,7 @@ export function StateRanking({ hayType, selected, highlighted, onSelectState }: 
           }
           const active = r.code === selected
           const near = highlighted.includes(r.code)
-          const tip = `${r.name}: ${money(r.value)} per ton, ${hayType.short}, September 2026`
+          const tip = `${r.name}: ${money(r.value)} per ton, ${hayType.short}, ${LATEST_PERIOD_LONG}`
           return (
             <button
               key={r.code}

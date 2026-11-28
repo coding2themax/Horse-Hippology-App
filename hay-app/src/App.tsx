@@ -4,7 +4,17 @@ import { MonthlyCostCalculator } from './components/MonthlyCostCalculator'
 import { ReportedStateView } from './components/ReportedStateView'
 import { StateRanking } from './components/StateRanking'
 import { UnreportedStateView } from './components/UnreportedStateView'
-import { HAY_TYPES, REPORTED, SOURCE_URL, UNREPORTED, type HayTypeId } from './data/hayPrices'
+import {
+  HAY_TYPES,
+  LATEST_PERIOD,
+  LATEST_PERIOD_LONG,
+  RELEASE_DAY,
+  RELEASE_MONTH,
+  REPORTED,
+  SOURCE_URL,
+  UNREPORTED,
+  type HayTypeId,
+} from './data/hayPrices'
 import { money } from './lib/format'
 import './App.css'
 
@@ -24,7 +34,7 @@ function App({ defaultState = 'AZ' }: AppProps) {
   const unreported = UNREPORTED[stateCode]
   const stateName = reported?.name ?? unreported?.name ?? stateCode
   const subtitle = reported
-    ? `Sep 2026 · ${hayType.label} ${money(reported.prices[hayType.id][2])}/ton`
+    ? `${LATEST_PERIOD} · ${hayType.label} ${money(reported.prices[hayType.id][2])}/ton`
     : 'Not in the USDA monthly survey'
 
   return (
@@ -40,9 +50,9 @@ function App({ defaultState = 'AZ' }: AppProps) {
             </p>
           </div>
           <div className="header-meta muted">
-            September 2026 USDA prices
+            {LATEST_PERIOD_LONG} USDA prices
             <br />
-            Updated Oct 30, 2026
+            Updated {RELEASE_DAY}
           </div>
         </header>
 
@@ -79,7 +89,7 @@ function App({ defaultState = 'AZ' }: AppProps) {
             <MonthlyCostCalculator
               state={stateCode}
               stateName={stateName}
-              initialForage={hayTypeId}
+              hayTypeId={hayTypeId}
             />
           </main>
           <StateRanking
@@ -99,7 +109,7 @@ function App({ defaultState = 'AZ' }: AppProps) {
             you stock up.
           </p>
           Source: USDA National Agricultural Statistics Service,{' '}
-          <a href={SOURCE_URL}>Agricultural Prices (October 2026)</a>, tables “Prices Received for
+          <a href={SOURCE_URL}>Agricultural Prices ({RELEASE_MONTH})</a>, tables “Prices Received for
           Hay by Type” and “Prices Received for Premium and Supreme Alfalfa Hay.” USDA prices are
           what farmers receive when they sell baled hay, so what you pay at a barn, feed store or
           with delivery is usually higher. Per-bale figures are estimates, not USDA numbers.

@@ -97,7 +97,7 @@ export function PremiumCard({ series }: { series: Series }) {
           </span>
         </span>
         <span style={{ fontSize: 14, color: 'var(--color-text-secondary)' }}>
-          {delta(now, lastMonth, 'Aug')} · {delta(now, lastYear, PERIODS[0])}
+          {delta(now, lastMonth, PERIODS[1])} · {delta(now, lastYear, PERIODS[0])}
         </span>
       </div>
     </div>

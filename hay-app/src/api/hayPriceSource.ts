@@ -1,5 +1,5 @@
 import { forageById, type ForageId } from '../data/forage'
-import { REPORTED, UNREPORTED, type HayTypeId } from '../data/hayPrices'
+import { LATEST_PERIOD, RELEASE_DATE, REPORTED, UNREPORTED, type HayTypeId } from '../data/hayPrices'
 
 export type QuoteKind =
   /** A USDA price for exactly this hay type in this state. */
@@ -28,8 +28,8 @@ export interface HayPriceSource {
   getQuote(state: string, forage: ForageId): Promise<HayQuote | null>
 }
 
-const NASS_LABEL = 'USDA NASS, Sep 2026'
-const NASS_AS_OF = '2026-10-30'
+const NASS_LABEL = `USDA NASS, ${LATEST_PERIOD}`
+const NASS_AS_OF = RELEASE_DATE
 
 const isUsdaType = (id: ForageId): id is HayTypeId => forageById(id).usda
 
@@ -67,15 +67,27 @@ export const nassSource: HayPriceSource = {
  * Tries each source in order and returns the first USDA match; if none has an
  * exact match, returns the first stand-in. Put the MCP source ahead of NASS
  * once it is wired up.
+ *
+ * A source that throws (e.g. a network failure) is skipped so later sources still
+ * get a chance. If nothing returned a price and at least one source failed, the
+ * error is rethrown, so callers can tell "lookup failed" apart from "no price".
  */
 export const firstOf = (...sources: HayPriceSource[]): HayPriceSource => ({
   async getQuote(state, forage) {
     let fallback: HayQuote | null = null
+    let failure: unknown = null
     for (const s of sources) {
-      const q = await s.getQuote(state, forage)
+      let q: HayQuote | null
+      try {
+        q = await s.getQuote(state, forage)
+      } catch (err) {
+        failure ??= err
+        continue
+      }
       if (q?.kind === 'usda') return q
       fallback ??= q
     }
+    if (fallback === null && failure !== null) throw failure
     return fallback
   },
 })

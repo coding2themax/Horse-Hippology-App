@@ -1,5 +1,6 @@
-// USDA NASS "Agricultural Prices" (October 2026 release), September 2026 prices.
-// Each series is [Sep 2025, Aug 2026, Sep 2026] in dollars per ton.
+// USDA NASS "Agricultural Prices" monthly release. Which months and release these
+// numbers are from is set once in PERIOD_MONTHS and RELEASE_DATE below.
+// Each series is [same month last year, last month, latest month] in dollars per ton.
 
 export type Series = readonly [number, number, number]
 
@@ -17,7 +18,53 @@ export const HAY_TYPES: readonly HayType[] = [
   { id: 'oth', label: 'Grass & other hay', short: 'grass & other hay' },
 ]
 
-export const PERIODS = ['Sep 2025', 'Aug 2026', 'Sep 2026'] as const
+// --- Dates: update these (and the numbers below) when refreshing the data. ---
+// Every period and release label in the UI is derived from them.
+
+/** Month each Series entry covers: [same month last year, last month, latest month]. */
+const PERIOD_MONTHS = [
+  { year: 2025, month: 9 },
+  { year: 2026, month: 8 },
+  { year: 2026, month: 9 },
+] as const
+
+/** Publication date of the USDA "Agricultural Prices" release these numbers come from. */
+export const RELEASE_DATE = '2026-10-30'
+
+const monthLabel = ({ year, month }: { year: number; month: number }, style: 'short' | 'long') =>
+  new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString('en-US', {
+    month: style,
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+
+const [yearAgo, lastMonth, latest] = PERIOD_MONTHS
+
+/** Short labels for each Series entry, e.g. ['Sep 2025', 'Aug 2026', 'Sep 2026']. */
+export const PERIODS = [
+  monthLabel(yearAgo, 'short'),
+  monthLabel(lastMonth, 'short'),
+  monthLabel(latest, 'short'),
+] as const
+
+/** The latest month's prices, e.g. 'Sep 2026'. */
+export const LATEST_PERIOD = PERIODS[2]
+/** The latest month's prices, spelled out, e.g. 'September 2026'. */
+export const LATEST_PERIOD_LONG = monthLabel(latest, 'long')
+
+const release = new Date(`${RELEASE_DATE}T00:00:00Z`)
+/** Release month, e.g. 'October 2026'. */
+export const RELEASE_MONTH = monthLabel(
+  { year: release.getUTCFullYear(), month: release.getUTCMonth() + 1 },
+  'long',
+)
+/** Release day, e.g. 'Oct 30, 2026'. */
+export const RELEASE_DAY = release.toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 
 export interface ReportedState {
   name: string
